@@ -4,3 +4,5 @@ project_dir: "@PROJECT_DIR@"
 references:
   master: "@GROUP_ROOT@/shared_resources/references/refDB"
   mirror: "@SCRATCH_ROOT@/shared/references/refDB"
+  # Turns the master's catalog.tsv into config (refdb(), ref_staged_for()); optional
+  config_script: "@GROUP_ROOT@/software/workflows/referenceDB/workflow/scripts/refdb_config"

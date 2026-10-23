@@ -15,20 +15,33 @@ Workflows never read the master for large files; they stage a reference into the
 
 `templates/project/rules/stage_reference.smk` is copied into every new project and included by the Snakefile. It provides:
 
-- `ref_staged("GRCh38")`: marker file; list it as a rule input to trigger staging.
-- `ref_path("GRCh38", "star_2.7.11b")`: path inside the mirror.
+- `ref_staged_for("indexes", "<index_id>", "STAR_2.7.11b")`: marker file; list it as a rule input to trigger staging of that item.
+- `refdb("indexes", "<index_id>", "STAR_2.7.11b")`: absolute path inside the mirror. Also `refdb("sequences", "<id>", "fna")`, `refdb("annotations", "<id>", "gtf")`; categories are `sequences`, `annotations`, `indexes`, `genomes`, `datasets`.
+- `ref_staged("GRCh38")` and `ref_path("GRCh38", "star_2.7.11b")`: the same by plain path under the refDB root, without the catalog.
 
 ```python
 rule align:
     input:
-        staged=ref_staged("GRCh38"),
+        staged=ref_staged_for("indexes", "10x.gex-GRCh38-2024-A", "STAR_2.7.11b"),
         fastq="01_raw/{sample}.fq.gz",
     params:
-        index=ref_path("GRCh38", "star_2.7.11b"),
+        index=refdb("indexes", "10x.gex-GRCh38-2024-A", "STAR_2.7.11b"),
     ...
 ```
 
-`ref` is any path under the refDB root. Mirror and master locations come from `references:` in `config.yaml`.
+Mirror and master locations come from `references:` in `config.yaml`.
+
+### Catalog and overlay
+
+The referenceDB documentation (`README.md` pages and `catalog.tsv`) uses only paths relative to the refDB root, so the same files are valid in the master and the mirror. When the Snakefile is parsed, `stage_reference.smk` runs referenceDB's `workflow/scripts/refdb_config` (`references.config_script` in `config.yaml`) on the **master's** `catalog.tsv` with the **mirror** root, and puts the result in `config["referenceDB"]`. The overlay lists every item that exists on the master, whether or not it is in the mirror right now, so a purged mirror still resolves and the item is staged when a rule needs it. A name that is not in the catalog stops the workflow at parse time. If `config_script` is unset or fails, a warning is printed and only `ref_staged()`/`ref_path()` work.
+
+To use the overlay outside Snakemake, or to supply your own with `--configfile`:
+
+```bash
+refdb_config -c $GROUP_ROOT/shared_resources/references/refDB/catalog.tsv /scratch/bendallgrp/shared/references/refDB > referenceDB.yaml
+```
+
+This needs the master's catalog regenerated with relative paths (`makedocs catalog` in referenceDB, or `snakemake docs`); `refdb_config` refuses an old catalog with absolute paths.
 
 ## Why the sync is written the way it is
 
@@ -46,6 +59,8 @@ scripts/sync-references.sh --dry-run             # preview
 scripts/sync-references.sh GRCh38                # one reference
 scripts/sync-references.sh                       # everything
 ```
+
+Syncing one or more references also copies the top-level `README.md`, `catalog.tsv` and the category and species pages (no `--delete`, only those files), so the mirror can be browsed with `less`. The item pages travel with their items.
 
 Running the last command at least every few weeks, and before the first of the month, keeps the mirror warm. Cron does not work on Pegasus: `/usr/bin/crontab` exists on the login nodes, but entries do not run. Run it by hand, or put it in a Snakemake project's first rule, which stages what it needs anyway. Slurm's `scrontab` (recurring jobs run by the scheduler) is a possible replacement; **VERIFY** that it is enabled on Pegasus (`scrontab -l`).
 

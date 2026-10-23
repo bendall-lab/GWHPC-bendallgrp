@@ -33,8 +33,25 @@ sync_one() {   # sync_one REF  ('' = whole tree)
     flock "$lock" rsync "${rsync_flags[@]}" --delete "$src/" "$dst/"
 }
 
+# The documentation is relative-path only (catalog.tsv, README.md pages), so it is copied as is.
+# A whole-tree sync already includes it; for single refs, copy the top-level and category pages too
+# (item pages travel with their item), so the mirror can be browsed. No --delete: only these files.
+sync_docs() {
+    local lock="$MIRROR_REFS.locks/_docs.lock"
+    mkdir -p "$(dirname "$lock")" "$MIRROR_REFS"
+    info "syncing docs: catalog.tsv and category pages"
+    flock "$lock" rsync "${rsync_flags[@]}" \
+        --include='/catalog.tsv' --include='/README.md' \
+        --include='/*/' --include='/*/README.md' --include='/genomes/*/' --include='/genomes/*/README.md' \
+        --exclude='*' "$MASTER_REFS/" "$MIRROR_REFS/"
+}
+
 if [[ ${#REST_ARGS[@]} -eq 0 ]]; then
     sync_one ""
 else
     for ref in "${REST_ARGS[@]}"; do sync_one "$ref"; done
+    sync_docs
 fi
+
+# Workflows get absolute paths for the mirror from the master's catalog at launch time:
+#   <referenceDB>/workflow/scripts/refdb_config -c "$MASTER_REFS/catalog.tsv" "$MIRROR_REFS" > referenceDB.yaml

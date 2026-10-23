@@ -129,7 +129,7 @@ module help <name>           # short usage and a pointer to the docs
 Reference genomes, annotations and indexes live in `shared_resources/references/refDB` (NFS master) with a purge-tolerant mirror at `/scratch/bendallgrp/shared/references/refDB`.
 
 - **Never write to the master.** It is built by the separate `referenceDB` workflow; ask the user before touching anything there.
-- Workflows read the mirror, not the master, for large files. In a project, use the template's `rules/stage_reference.smk`: list `ref_staged("GRCh38")` as an input and take paths from `ref_path("GRCh38", "<subdir>")`.
+- Workflows read the mirror, not the master, for large files. In a project, use the template's `rules/stage_reference.smk`: list `ref_staged_for("indexes", "<index_id>", "<program>")` as an input and take the mirror path from `refdb("indexes", "<index_id>", "<program>")` (names come from the master's `catalog.tsv`; plain-path `ref_staged("GRCh38")` / `ref_path("GRCh38", "<subdir>")` also work).
 - To refresh the mirror by hand: `sync-references.sh --dry-run`, then `sync-references.sh <REF>` (on a compute node or login node, not as a tight loop). It uses a lock; do not delete the lock directory.
 - Build new indexes under a new directory name that includes the tool version, instead of overwriting one in place.
 
