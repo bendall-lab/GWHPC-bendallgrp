@@ -9,7 +9,7 @@ Ask the admin to:
 1. Get you added to the Unix group `MG-bendallgrp` (via RTS).
 2. Add you to the group's username map and tell you your **handle**, the human-readable name used for your directories.
 
-Then log in to Pegasus (SSH keys and two-factor setup are covered in the [GW HPC onboarding guide](https://github.com/gwuniversity/hpc-onboarding)) and check:
+Then log in to Pegasus (SSH keys and two-factor setup are covered in the [GW HPC onboarding guide](https://github.com/gwuniversity/hpc-onboarding); to enter 2FA only once per session, see [SSH connection sharing](setup-ssh.md)) and check:
 
 ```bash
 id                                        # MG-bendallgrp should be listed

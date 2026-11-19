@@ -37,6 +37,7 @@ nav:
   - Getting started:
     - First-time admin setup: setup-admin.md
     - First-time user setup: setup-user.md
+    - SSH connection sharing (2FA once): setup-ssh.md
   - Installed apps:
     - Overview and conventions: apps/index.md
     - Miniforge3: apps/miniforge3.md

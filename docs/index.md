@@ -2,7 +2,7 @@
 
 How the Bendall group organizes data, software, and workflows on GW's Pegasus cluster.
 
-**Getting started:** [First-time admin setup](setup-admin.md) (group admin, once) and [First-time user setup](setup-user.md) (each new member). Group-installed software, its modulefiles and install procedures are under [Installed apps](apps/index.md) (start with [Miniforge3](apps/miniforge3.md); also [Snakemake](apps/snakemake.md) and [Pixi](apps/pixi.md)).
+**Getting started:** [First-time admin setup](setup-admin.md) (group admin, once) and [First-time user setup](setup-user.md) (each new member); optional on your own computer: [SSH connection sharing](setup-ssh.md) (2FA once per session). Group-installed software, its modulefiles and install procedures are under [Installed apps](apps/index.md) (start with [Miniforge3](apps/miniforge3.md); also [Snakemake](apps/snakemake.md) and [Pixi](apps/pixi.md)).
 
 **Reference:**
 
