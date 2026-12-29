@@ -62,6 +62,10 @@ git init
 
 Edit the example rules in `Snakefile`, list your samples in `docs/samples.tsv`, and adjust `profiles/slurm/config.yaml` for your jobs. Run `./run.sh` inside `tmux` or `screen` (or an `sbatch` wrapper): Snakemake has to stay alive while its jobs are queued and running. More detail is in [Starting a new project](07-new-project.md) and [Snakemake 9+ workflows](06-snakemake.md).
 
+## 5. Set up Claude Code (optional)
+
+If you use Claude Code, or want to try it, follow [Claude Code for new members](13-claude-team.md). For any other AI agent, see [Using AI agents](12-agents.md).
+
 ## Where things go
 
 | What | Where | Why |

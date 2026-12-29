@@ -25,6 +25,7 @@ Start at [docs/index.md](docs/index.md):
 10. [Usernames and handles](docs/10-user-names.md)
 11. [Group shell setup](docs/11-shell-setup.md)
 12. [Using AI agents](docs/12-agents.md)
+13. [Claude Code for new members](docs/13-claude-team.md)
 
 ## Contents
 

@@ -18,6 +18,7 @@ How the Bendall group organizes data, software, and workflows on GW's Pegasus cl
 10. [Usernames and handles](10-user-names.md): username map, user directory naming, readable `ls`
 11. [Group shell setup](11-shell-setup.md): shared `.bashrc` snippet, `umask`, shortcuts
 12. [Using AI agents](12-agents.md): pointing your agent at the group's agent guide
+13. [Claude Code for new members](13-claude-team.md): how the lab uses Claude, setup checklist, first task
 
 Facts marked **VERIFY** have not been confirmed against GW documentation or on the cluster.
 
